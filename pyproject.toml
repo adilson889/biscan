@@ -12,3 +12,7 @@ dependencies = [
     "pydantic>=2.14.4",
     "pyzbar>=0.1.9",
 ]
+
+[tool.vercel]
+entrypoint = "src.app:app"
+
