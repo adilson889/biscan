@@ -1,6 +1,6 @@
 import os
 import uuid
-from flask import Flask, jsonify
+from flask import Flask, render_template
 
 
 from .routes.api import api
@@ -13,8 +13,4 @@ app.register_blueprint(api)
 
 @app.get("/")
 def index():
-    return jsonify(
-        name="BIScan",
-        status="online",
-        endpoint="/api/v1/",
-    )
+    return render_template("doc.html")
