@@ -10,5 +10,11 @@ dependencies = [
     "pillow>=13.0.0",
     "pydantic>=2.14.4",
     "pyzbar>=0.1.9",
+    "gunicorn>=23.0.0",
 ]
+
+
+[tool.vercel]
+entrypoint = "src.app:app"
+
 
