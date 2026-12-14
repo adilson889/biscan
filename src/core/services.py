@@ -3,7 +3,7 @@ from pathlib import Path
 from PIL import Image
 from pyzbar.pyzbar import decode
 
-from .schema import User, TAG
+from .schema import User, Response
 
 
 def extratc_data_to_img_service(img:Path) -> list:
@@ -16,22 +16,31 @@ def extratc_data_to_img_service(img:Path) -> list:
 
     return data
 
-def format_data_user_service(img:Path) -> User:
+def format_data_user_service(img:Path) -> Response:
 
-    for data in extratc_data_to_img_service(img):
-        tm = len(data)
+    try:
+        for data in extratc_data_to_img_service(img):
+            tm = len(data)
 
-        if tm == 11:
-            return User(
-                nome=f"{data[0]} {data[1]}",
-                nif=data[2],
-                provincia=data[3],
-                data_nascimento=data[4],
-                emitido_em=data[-4],
-                expira_em=data[-3],
+            if tm == 11:
+                return Response(
+                    data=User(
+                        nome=f"{data[0]} {data[1]}",
+                        nif=data[2],
+                        validade=data[-3],
+                        data_nascimento=data[4],
+                    ),
+                    msg="Dados extraidos com sucesso!",
+                    status=True
+                )
+    except:
+        pass
 
-            )
-    return User()
+    return Response(
+        msg="Não foi possível encontrar os dados. verifique a qualidade e o QRcode e o parameto 'image'",
+        status=False,
+        data={}
+    )
 
 
 

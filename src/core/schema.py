@@ -1,17 +1,19 @@
+from typing import Any
+
 from pydantic import BaseModel
 
-TAG = ["MASCULINO", "FEMENINO"]
 
 
 class User(BaseModel):
     nome:str=""
-    provincia:str=""
     nif:str=""
-
-    emitido_em:str=""
-    expira_em:str=""
+    validade:str=""
     data_nascimento:str=""
-    
+
+class Response(BaseModel):
+    msg:str
+    status:bool
+    data:User|dict
 
 
 

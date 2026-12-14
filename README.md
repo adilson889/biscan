@@ -15,10 +15,8 @@ O objetivo do BIScan é simplificar a obtenção estruturada de dados de identif
 Os dados extraídos incluem, quando disponíveis:
 
 - Nome
-- Província
 - NIF
 - Data de nascimento
-- Data de emissão
 - Data de validade
 
 ## Tecnologias

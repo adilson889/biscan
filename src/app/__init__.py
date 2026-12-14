@@ -1,6 +1,7 @@
 import uuid
 from flask import Flask
 
+
 from app.routes.api import api
 
 
