@@ -9,10 +9,6 @@ dependencies = [
     "flask-cors>=6.0.5",
     "pillow>=13.0.0",
     "pydantic>=2.14.4",
-    "opencv-python-headless>=4.11.0",
     "pyzbar>=0.1.9",
 ]
-
-[tool.vercel]
-entrypoint = "src.app:app"
 
